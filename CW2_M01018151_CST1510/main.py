@@ -1,7 +1,9 @@
 from app.data.db import connect_database
 from app.data.schema import create_all_tables
-from app.services.user_service import register_user, login_user, migrate_users_from_file
-from app.data.incidents import insert_incident, get_all_incidents
+from app.services.user_service import register_user, login_user, migrate_users_from_file, load_all_csv_data
+from app.data.incidents import insert_incident, get_all_incidents, get_incidents_by_type_count
+from app.data.users import get_all_users
+
 
 
 def main():
@@ -28,12 +30,11 @@ def main():
 
     # 4. Test CRUD
     incident_id = insert_incident(
-        "2024-11-05",
+        "2024-11-05 10:30:00",
         "Phishing",
         "High",
         "Open",
-        "Suspicious email detected",
-        "alice"
+        "Suspicious email detected"
     )
     print(f"Created incident #{incident_id}")
 
@@ -52,7 +53,7 @@ def main():
     print("=" * 60)
     print("\n📊 Database Summary:")
     print(f"   - Users: {len(users)}")
-    print(f"   - Incidents: {len(incidents_df)}")
+    print(f"   - Incidents: {len(df)}")
     print(f"   - Incident types: {len(type_counts)}")
 
 

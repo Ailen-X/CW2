@@ -101,6 +101,15 @@ def load_csv_to_table(csv_path, table_name):
     conn = connect_database()
 
     try:
+        # Check if table already has data
+        cursor = conn.cursor()
+        cursor.execute(f"SELECT COUNT(*) FROM {table_name}")
+        count = cursor.fetchone()[0]
+
+        if count > 0:
+            print(f"⚠️  Skipping {table_name} - already has {count} rows")
+            return 0
+
         df = pd.read_csv(csv_path)
         rows_loaded = df.to_sql(
             name=table_name,
